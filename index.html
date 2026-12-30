@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAU IE200 E-Portfolio — Naif Yahya Alsoma (2640602)</title>
+  <style>
+    :root {
+      --green: #064e3b;
+      --green-mid: #047857;
+      --green-soft: #f0fdf4;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #111827;
+      --muted: #4b5563;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--green);
+      color: #ffffff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      pointer-events: auto;
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-right: 48px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .kau-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .brand { font-weight: bold; font-size: 1.02rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.8rem; opacity: 0.88; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+    .nav-btn {
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #ffffff;
+      color: var(--green);
+      font-weight: bold;
+    }
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    section.tab-panel { display: none; }
+    .hidden { display: none !important; }
+    section.tab-panel.active { display: block; }
+    h2 {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 1.45rem;
+      overflow-wrap: anywhere;
+    }
+    .hero {
+      background: var(--green);
+      color: #ffffff;
+      padding: 28px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.85rem; overflow-wrap: anywhere; }
+    .hero p { margin: 0; opacity: 0.94; max-width: 78ch; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .letter-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 6px; color: var(--green); overflow-wrap: anywhere; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; overflow-wrap: anywhere; }
+    .card .btn { margin-top: auto; width: 100%; text-align: center; }
+    .btn {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      touch-action: manipulation;
+    }
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+    .btn.danger {
+      background: #ffffff;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .btn.sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .task-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .task-header h3 { margin: 0; color: var(--green); overflow-wrap: anywhere; }
+    .badge {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .attach-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px dashed var(--green-mid);
+      border-radius: 6px;
+      min-width: 0;
+    }
+    .attach-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .attach-toolbar label {
+      flex: 1 1 240px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .attach-toolbar input[type="file"] {
+      max-width: 100%;
+      margin-top: 4px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .preview-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--text);
+      min-width: 0;
+    }
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--green);
+      overflow-wrap: anywhere;
+    }
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .preview-item img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .pdf-canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    .pdf-page-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 6px;
+      background: #fafafa;
+    }
+    .pdf-page-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pdf-page-card canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+    }
+    .preview-text {
+      margin: 0;
+      padding: 14px;
+      max-height: 460px;
+      overflow: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .preview-note {
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 0; min-width: 540px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--green); color: #ffffff; }
+    tr:nth-child(even) td { background: var(--surface); }
+    .diary-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--green);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .diary-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .diary-tab {
+      padding: 6px 12px;
+      border: 1px solid var(--green);
+      background: #ffffff;
+      color: var(--green);
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      touch-action: manipulation;
+    }
+    .diary-tab.active { background: var(--green); color: #ffffff; font-weight: bold; }
+    .diary-tab-status {
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.12);
+    }
+    .diary-tab.active .diary-tab-status {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .diary-tab.warn .diary-tab-status {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    textarea {
+      width: 100%;
+      min-height: 230px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .diary-toolbar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .diary-status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .wc-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.82rem;
+    }
+    .wc-pill.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+    }
+    .wc-pill.warn {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .diary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .diary-full-list { margin-top: 22px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .diary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .diary-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .diary-card h3 { margin: 0; color: var(--green); font-size: 1.05rem; }
+    .diary-card p { margin: 0 0 10px; color: var(--text); white-space: pre-line; }
+    .slide-box {
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--green);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin: 12px 0 18px;
+    }
+    .slide-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .cw-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 34px);
+      gap: 2px;
+      background: #111827;
+      padding: 6px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .cw-cell {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+      position: relative;
+      border-radius: 2px;
+    }
+    .cw-block { background: #111827; }
+    .cw-open { background: #ffffff; color: var(--green); border: 1px solid #cbd5e1; }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: normal;
+    }
+    .cw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .survey-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 22px; }
+    .survey-q { background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      header { padding: 10px 14px; }
+      .nav-wrap { padding-right: 0; }
+      main { padding: 16px 14px 56px; }
+      .hero { padding: 20px; }
+      .hero h1 { font-size: 1.45rem; }
+      .nav-btn { padding: 5px 9px; font-size: 0.82rem; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" onerror="window.__pdfjsFailed=true;"></script>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand-group">
+        <div class="kau-badge">KAU</div>
+        <div>
+          <div class="brand">KAU IE200 E-Portfolio</div>
+          <div class="brand-sub">Naif Yahya Alsoma · ID: 2640602 · Section F1</div>
+        </div>
+      </div>
+      <nav aria-label="Primary sections">
+        <button type="button" class="nav-btn active" data-section="overview" onclick="window.switchSection('overview')">Overview</button>
+        <button type="button" class="nav-btn" data-section="writing" onclick="window.switchSection('writing')">Writing</button>
+        <button type="button" class="nav-btn" data-section="speaking" onclick="window.switchSection('speaking')">Speaking</button>
+        <button type="button" class="nav-btn" data-section="diaries" onclick="window.switchSection('diaries')">Diaries</button>
+        <button type="button" class="nav-btn" data-section="research" onclick="window.switchSection('research')">Research</button>
+        <button type="button" class="nav-btn" data-section="activities" onclick="window.switchSection('activities')">Unit Activities</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="sec-overview" class="tab-panel active">
+      <div class="hero">
+        <div class="tag">King Abdulaziz University · IE200 · Section F1</div>
+        <h1>Naif Yahya Alsoma (ID: 2640602)</h1>
+        <p>Academic English and technical communication e-portfolio documenting writing tasks, speaking presentations, weekly semester reflections, term food-waste research, and Unit Activities for IE200 (Semester 2/2026 · Instructor: Hamzah Alaydrus · Evaluator: Professor Salamah).</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="letter-badge">W</div>
+          <h3>Writing Tasks (1–5)</h3>
+          <p>Individual task cards with /20 rubric breakdowns (Writing 3: 18/20), evaluator feedback, inline canvas PDF/image previews, download, and clear-slot actions.</p>
+          <button type="button" class="btn" data-section="writing" onclick="window.switchSection('writing')">Open Writing</button>
+        </div>
+        <div class="card">
+          <div class="letter-badge">S</div>
+          <h3>Speaking Tasks (1–5)</h3>
+          <p>Presentation task cards with /20 rubrics, evaluator notes, inline rubric previews, download/clear controls, and a blank video slot for Speaking 3.</p>
+          <button type="button" class="btn" data-section="speaking" onclick="window.switchSection('speaking')">Open Speaking</button>
+        </div>
+        <div class="card">
+          <div class="letter-badge">D</div>
+          <h3>Weekly Diaries (1–7)</h3>
+          <p>Expanded reflections (100-word minimum per week) with per-week editor, live validation, export/reset controls, and full archive.</p>
+          <button type="button" class="btn" data-section="diaries" onclick="window.switchSection('diaries')">Open Diaries</button>
+        </div>
+        <div class="card">
+          <div class="letter-badge">R</div>
+          <h3>Research &amp; Presentations</h3>
+          <p>Proposal, AIMRAD methodology, complete 18-item bilingual survey, dedicated inline boxes for Discussion &amp; Findings and Final Research Report, plus Presentations 1 &amp; 2.</p>
+          <button type="button" class="btn" data-section="research" onclick="window.switchSection('research')">Open Research</button>
+        </div>
+        <div class="card">
+          <div class="letter-badge">U</div>
+          <h3>Unit Activities</h3>
+          <p>Solved Unit 4 crossword puzzle (The Makkah Clock Tower) and inline activity file previews with download and clear-slot controls.</p>
+          <button type="button" class="btn" data-section="activities" onclick="window.switchSection('activities')">Open Unit Activities</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="sec-writing" class="tab-panel">
+      <h2>Writing Tasks, Rubrics (/20) &amp; Inline Attachments</h2>
+      <div id="writing-tasks-container"></div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section id="sec-speaking" class="tab-panel">
+      <h2>Speaking Tasks, Rubrics (/20) &amp; Inline Rubric Attachments</h2>
+      <div id="speaking-tasks-container"></div>
+    </section>
+
+    <!-- DIARIES -->
+    <section id="sec-diaries" class="tab-panel">
+      <h2>Weekly Diaries (Weeks 1–7)</h2>
+      <div class="diary-summary-bar" id="diary-summary-bar">
+        <span id="diary-summary-text">7 of 7 weeks meet the 100-word minimum</span>
+        <span id="diary-save-status" style="font-size:0.82rem;color:var(--muted);">Saved locally</span>
+      </div>
+      <div class="diary-tabs" id="diary-tabs"></div>
+      <textarea id="diary-editor" aria-label="Diary editor"></textarea>
+      <div class="diary-toolbar">
+        <div class="diary-status-group">
+          <span id="diary-wc" style="color:var(--muted);">0 words</span>
+          <span id="diary-wc-pill" class="wc-pill ok">Meets 100-word minimum</span>
+        </div>
+        <div class="diary-actions">
+          <button type="button" class="btn secondary sm" id="diary-copy">Copy Week</button>
+          <button type="button" class="btn secondary sm" id="diary-export-all">Export All (.txt)</button>
+          <button type="button" class="btn secondary sm" id="diary-reset">Reset Week</button>
+          <button type="button" class="btn danger sm" id="diary-reset-all">Reset All Weeks</button>
+        </div>
+      </div>
+      <div class="diary-full-list" id="diary-full-list"></div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="sec-research" class="tab-panel">
+      <h2>Research Study: Factors Affecting Food-Waste Behaviour Among KAU Students</h2>
+
+      <div class="card">
+        <h3>Proposal &amp; Research Questions</h3>
+        <p><strong>Title:</strong> A Study into the Factors Affecting Food-Waste Behaviour Among KAU Students</p>
+        <p><strong>Student / Researcher:</strong> Naif Yahya Alsoma · <strong>ID:</strong> 2640602 · <strong>Course:</strong> IE200 · <strong>Section:</strong> F1</p>
+        <p><strong>Aim:</strong> Investigate the main causes of food waste among King Abdulaziz University students, analyze its environmental and economic impacts, and propose effective campus-level policies.</p>
+        <ul>
+          <li><strong>RQ1 (Cause — Behavioral Drivers):</strong> What are the primary factors and student behaviors that cause food waste among KAU students?</li>
+          <li><strong>RQ2 (Effect — Multilevel Impact):</strong> What are the environmental, economic, and operational campus impacts of student food waste at KAU?</li>
+          <li><strong>RQ3 (Solution — Interventions &amp; Policies):</strong> What specific measures, incentives, or policies can campus food providers implement to reduce food waste?</li>
+        </ul>
+      </div>
+
+      <div class="task-block" style="margin-top:14px;">
+        <div class="task-header">
+          <h3>Discussion &amp; Findings — Inline Attachment Slot</h3>
+          <span class="badge">discussion_and_findings.md</span>
+        </div>
+        <p style="margin:0 0 8px;">Attach your Discussion &amp; Findings file (.md, .txt, .pdf, or photo) to display it directly inside this box without opening a new tab.</p>
+        <div class="attach-box" data-slot="discussionFindings">
+          <div class="attach-toolbar">
+            <label><strong>Attach Discussion &amp; Findings:</strong><br><input type="file" id="discussion-findings-upload" multiple accept=".md,.txt,.csv,.json,.pdf,image/*" /></label>
+            <button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="discussionFindings">Clear Slot</button>
+          </div>
+          <div class="preview-grid" id="discussion-findings-grid"></div>
+        </div>
+      </div>
+
+      <div class="task-block" style="margin-top:14px;">
+        <div class="task-header">
+          <h3>Final Research Report — Inline Attachment Slot &amp; AIMRAD Summary</h3>
+          <span class="badge">final_research_report.md</span>
+        </div>
+        <ul>
+          <li><strong>Aim &amp; Introduction:</strong> Examines edible food discarded in KAU dining facilities aligned with Saudi Vision 2030, MWAN, Eti'am, FAO, UNEP (2024), and ethical principles against <em>Israf</em>.</li>
+          <li><strong>Methodology:</strong> Anonymous 18-item bilingual Google Forms survey distributed via KAU WhatsApp and X communities (<em>N</em> = 32, ages 18–28).</li>
+          <li><strong>RQ1 Findings:</strong> 59.4% agree short lecture breaks (&lt;20 min) force unfinished meals; 46.8%–46.9% agree lack of free takeaway containers leads to discarded meals; 56.2% report &gt;0% leftovers.</li>
+          <li><strong>RQ2 Findings:</strong> 87.5% report moral/religious distress from discarding food; 50.0% know Jeddah landfill methane impacts; 71.9% spend &le; 100 SAR weekly on campus food.</li>
+          <li><strong>RQ3 Findings &amp; Conclusion:</strong> Half-portion meals (62.5%), free takeaway boxes (62.5%), and clean-plate reward discounts (87.6% support) outperform awareness ads alone (3.1%).</li>
+        </ul>
+        <div class="attach-box" data-slot="finalReport">
+          <div class="attach-toolbar">
+            <label><strong>Attach Final Research Report (.md, .txt, .pdf, .doc, .docx, or photo):</strong><br><input type="file" id="final-report-upload" multiple accept=".doc,.docx,.pdf,.md,.txt,image/*" /></label>
+            <button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="finalReport">Clear Slot</button>
+          </div>
+          <div class="preview-grid" id="final-report-grid"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3>Complete 18-Question Survey (Questionnaire V3 — Bilingual)</h3>
+        <div class="survey-list">
+          <div class="survey-q"><strong>Q1. Gender | الجنس:</strong> Male | Female</div>
+          <div class="survey-q"><strong>Q2. Age | العمر:</strong> Short answer (numeric)</div>
+          <div class="survey-q"><strong>Q3. Faculty | الكلية:</strong> Engineering, Computing &amp; IT, Economics &amp; Administration, Science, Medicine/Health Sciences, Other</div>
+          <div class="survey-q"><strong>Q4. Campus dining frequency | عدد أيام الشراء أسبوعياً:</strong> 0, 1, 2, 3, 4+ days</div>
+          <div class="survey-q"><strong>Q5. Standard portions exceed capacity | أحجام الوجبات أكبر من طاقتي:</strong> 5-point Likert + I don't know / I don't care</div>
+          <div class="survey-q"><strong>Q6. Weekly campus food spend | الإنفاق الأسبوعي:</strong> 0–100, 101–200, 201–300, 301–400, &gt;400 SAR</div>
+          <div class="survey-q"><strong>Q7. No free takeaway containers | عدم توفر علب تغليف مجانية:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q8. Short lecture breaks (&lt;20 min) | قصر فترات الاستراحة:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q9. Most discarded food item | أكثر الأطعمة هدراً:</strong> Main meals, Bakery/Sandwiches, Coffee/Drinks, Sides, None</div>
+          <div class="survey-q"><strong>Q10. Jeddah landfill methane awareness | الوعي بغاز الميثان:</strong> 5-point Likert + I don't know</div>
+          <div class="survey-q"><strong>Q11. Average unconsumed meal share | نسبة البقايا:</strong> 0%, 1–25%, 26–50%, 51–75%, &gt;75%</div>
+          <div class="survey-q"><strong>Q12. Moral &amp; religious distress | الأثر الأخلاقي والديني:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q13. Rank impact severity (1–5) | ترتيب خطورة الآثار:</strong> Environmental, Personal economic, Visual, Social/religious, University economic</div>
+          <div class="survey-q"><strong>Q14. Half-portion meals (50–60% price) | أنصاف الوجبات:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q15. Automated Eti'am collection hubs | نقاط إطعام الآلية:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q16. Clean-plate reward discounts | خصومات الطبق النظيف:</strong> 5-point Likert</div>
+          <div class="survey-q"><strong>Q17. Preferred awareness campaigns (2+) | حملات التوعية:</strong> Social media, Booths/workshops, Competitions, Signage, Events</div>
+          <div class="survey-q"><strong>Q18. Most effective solutions (up to 2) | الحل الأكثر فعالية:</strong> Half portions, Free takeaway boxes, Clean-plate discounts, Eti'am fridges, Awareness campaigns</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px;">Presentation 1 (12 Slides) &amp; Presentation 2 (9 Slides) — Inline Attachments</h3>
+
+      <div class="task-block">
+        <div class="task-header">
+          <h3>Presentation 1 — Introduction &amp; Methodology Deck (12 Slides)</h3>
+          <span class="badge">Source: Food Waste Awareness Flyer 3.pptx</span>
+        </div>
+        <div class="attach-box" data-slot="p1">
+          <div class="attach-toolbar">
+            <label><strong>Attach Presentation 1 slide images / PDF / export:</strong><br><input type="file" id="p1-slide-upload" multiple accept="image/*,.pdf,.pptx,.txt,.md" /></label>
+            <button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="p1">Clear Slot</button>
+          </div>
+          <div class="preview-grid" id="p1-slide-grid"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Slide</th><th>Presentation 1 (12 Slides)</th><th>Presentation 2 (9 Slides)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Introduction &amp; Methodology</td><td>Title Slide (Food-Waste Behaviour Among KAU Students)</td></tr>
+            <tr><td>2</td><td>Overview — Presentation Roadmap</td><td>RQ1 Finding: Causes &amp; Habits on Campus</td></tr>
+            <tr><td>3</td><td>01 • Context &amp; Rationale (Vision 2030, MWAN, Eti'am)</td><td>RQ1 Discussion: Causes &amp; Habits</td></tr>
+            <tr><td>4</td><td>02 • Literature Review — Behavioral Drivers</td><td>RQ2 Finding: Leftovers &amp; Moral Care</td></tr>
+            <tr><td>5</td><td>02 • Literature Review — Multilevel Consequences</td><td>RQ2 Discussion: Moral Care &amp; Hidden Costs</td></tr>
+            <tr><td>6</td><td>03 • Research Focus — Knowledge Gap &amp; Aim</td><td>RQ3 Finding: Top Solutions &amp; Rewards</td></tr>
+            <tr><td>7</td><td>03 • Research Focus — Research Questions</td><td>RQ3 Discussion: What Works Best on Campus</td></tr>
+            <tr><td>8</td><td>04 • Methodology — Model &amp; Strategy (AIMRAD)</td><td>Closing Summary: How All Findings &amp; Discussions Link</td></tr>
+            <tr><td>9</td><td>04 • Methodology — Sample &amp; Survey Design</td><td>Thank You &amp; Discussion</td></tr>
+            <tr><td>10</td><td>05 • Conclusion — Take-Home Message</td><td>—</td></tr>
+            <tr><td>11</td><td>References</td><td>—</td></tr>
+            <tr><td>12</td><td>Thank You &amp; Discussion</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="task-block">
+        <div class="task-header">
+          <h3>Presentation 2 — Findings, Discussion &amp; Visual Deck (9 Slides)</h3>
+          <span class="badge">Source: KAU_Food_Waste_Visual_Presentation-v2.pptx</span>
+        </div>
+        <div class="attach-box" data-slot="p2">
+          <div class="attach-toolbar">
+            <label><strong>Attach Presentation 2 slide images / PDF / export:</strong><br><input type="file" id="p2-slide-upload" multiple accept="image/*,.pdf,.pptx,.txt,.md" /></label>
+            <button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="p2">Clear Slot</button>
+          </div>
+          <div class="preview-grid" id="p2-slide-grid"></div>
+        </div>
+      </div>
+
+      <h3>Conclusion Slides — Interactive Summary Deck</h3>
+      <div class="slide-controls">
+        <button type="button" class="btn secondary" id="prev-slide">Previous</button>
+        <span id="slide-indicator"><strong>Slide 1 of 2</strong></span>
+        <button type="button" class="btn secondary" id="next-slide">Next</button>
+      </div>
+      <div class="slide-box" id="conclusion-slide-view"></div>
+    </section>
+
+    <!-- UNIT ACTIVITIES -->
+    <section id="sec-activities" class="tab-panel">
+      <h2>Unit Activities</h2>
+      <div class="card">
+        <h3>Unit 4 — Crossword: POST Reading The Makkah Clock Tower (Solved)</h3>
+        <div class="cw-cols">
+          <div>
+            <h4>Across</h4>
+            <ul>
+              <li><strong>2.</strong> CRESCENT · <strong>5.</strong> LOCATED · <strong>8.</strong> HOST · <strong>10.</strong> COMPLEX</li>
+              <li><strong>11.</strong> FACADE · <strong>12.</strong> ESTABLISH · <strong>14.</strong> SPANNED · <strong>15.</strong> CRANE</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Down</h4>
+            <ul>
+              <li><strong>1.</strong> ACCOMMODATION · <strong>3.</strong> ERECT · <strong>4.</strong> MODULE · <strong>6.</strong> BEACON</li>
+              <li><strong>7.</strong> DIAMETER · <strong>9.</strong> RAISE · <strong>13.</strong> BLADE</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cw-wrap">
+          <div id="crossword-grid" class="cw-grid" aria-label="Solved crossword grid"></div>
+        </div>
+        <div class="attach-box" data-slot="activities">
+          <div class="attach-toolbar">
+            <label><strong>Attach Unit Activity files / photos (displayed inline):</strong><br><input type="file" id="activity-uploads" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx" /></label>
+            <button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="activities">Clear Slot</button>
+          </div>
+          <div class="preview-grid" id="activity-upload-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      const sections = ['overview', 'writing', 'speaking', 'diaries', 'research', 'activities'];
+      window.switchSection = function (name) {
+        if (!sections.includes(name)) return;
+        document.querySelectorAll('.tab-panel').forEach(el => {
+          el.classList.remove('active');
+          el.classList.add('hidden');
+        });
+        const target = document.getElementById('sec-' + name);
+        if (target) {
+          target.classList.remove('hidden');
+          target.classList.add('active');
+        }
+        document.querySelectorAll('[data-section]').forEach(btn => {
+          if (btn.tagName === 'BUTTON') {
+            btn.classList.toggle('active', btn.dataset.section === name);
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.addEventListener('click', function (e) {
+        var secBtn = e.target.closest('[data-section]');
+        if (secBtn && secBtn.tagName === 'BUTTON') {
+          e.preventDefault();
+          var targetSec = secBtn.getAttribute('data-section');
+          if (typeof window.switchSection === 'function') {
+            window.switchSection(targetSec);
+          }
+        }
+      }, true);
+
+
+      const attachKey = 'kau_ie200_inline_attachments_v4';
+      const memoryPayloads = {};
+      let attachments = {
+        w1: [], w2: [], w3: [], w4: [], w5: [],
+        s1: [], s2: [], s3: [], s4: [], s5: [],
+        p1: [], p2: [], discussionFindings: [], finalReport: [], activities: []
+      };
+      const slotContainers = {};
+
+      function payloadKey(slotId, idx) {
+        return slotId + '::' + idx;
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(attachKey) || 'null');
+        if (saved && typeof saved === 'object') {
+          attachments = Object.assign(attachments, saved);
+        }
+      } catch (e) {}
+
+      function saveAttachments() {
+        try {
+          const compact = {};
+          Object.keys(attachments).forEach(slotId => {
+            compact[slotId] = (attachments[slotId] || []).map((item, idx) => {
+              if (item.dataUrl && item.dataUrl.length > 250000) {
+                memoryPayloads[payloadKey(slotId, idx)] = item.dataUrl;
+              }
+              return {
+                name: item.name,
+                kind: item.kind,
+                textContent: item.kind === 'text' ? item.textContent : null,
+                dataUrl: item.dataUrl && item.dataUrl.length <= 250000 ? item.dataUrl : null,
+                hadLargePayload: Boolean(item.dataUrl && item.dataUrl.length > 250000) || Boolean(item.hadLargePayload)
+              };
+            });
+          });
+          localStorage.setItem(attachKey, JSON.stringify(compact));
+        } catch (e) {}
+      }
+
+      function getItemDataUrl(slotId, idx, item) {
+        return item.dataUrl || memoryPayloads[payloadKey(slotId, idx)] || null;
+      }
+
+      function isTextFile(file) {
+        const name = (file.name || '').toLowerCase();
+        return (file.type && (file.type.startsWith('text/') || file.type === 'application/json')) ||
+          /\.(md|markdown|txt|csv|tsv|json|log)$/.test(name);
+      }
+
+      function isPdfFile(file) {
+        const name = (file.name || '').toLowerCase();
+        return file.type === 'application/pdf' || name.endsWith('.pdf');
+      }
+
+      function isImageFile(file) {
+        const name = (file.name || '').toLowerCase();
+        return (file.type && file.type.startsWith('image/')) ||
+          /\.(png|jpe?g|gif|webp|bmp|svg)$/.test(name);
+      }
+
+      function dataUrlToBytes(dataUrl) {
+        if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+        const parts = dataUrl.split(',');
+        const header = parts[0] || '';
+        const isBase64 = /;base64/i.test(header);
+        const raw = isBase64 ? atob(parts[1] || '') : decodeURIComponent(parts[1] || '');
+        const bytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        return bytes;
+      }
+
+      function triggerDownload(slotId, idx, item) {
+        try {
+          let href = null;
+          let revokeUrl = null;
+          const dataUrl = getItemDataUrl(slotId, idx, item);
+          if (dataUrl) {
+            const bytes = dataUrlToBytes(dataUrl);
+            const mime = item.kind === 'pdf' ? 'application/pdf' : 'application/octet-stream';
+            if (bytes) {
+              const blob = new Blob([bytes], { type: mime });
+              revokeUrl = URL.createObjectURL(blob);
+              href = revokeUrl;
+            } else {
+              href = dataUrl;
+            }
+          } else if (typeof item.textContent === 'string') {
+            const blob = new Blob([item.textContent], { type: 'text/plain;charset=utf-8' });
+            revokeUrl = URL.createObjectURL(blob);
+            href = revokeUrl;
+          }
+          if (!href) return;
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = item.name || 'attachment';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (revokeUrl) setTimeout(() => URL.revokeObjectURL(revokeUrl), 1500);
+        } catch (e) {}
+      }
+
+      function clearSlot(slotId) {
+        attachments[slotId] = [];
+        Object.keys(memoryPayloads).forEach(k => {
+          if (k.startsWith(slotId + '::')) delete memoryPayloads[k];
+        });
+        saveAttachments();
+        const containerEl = slotContainers[slotId];
+        if (containerEl) renderAttachmentGrid(slotId, containerEl);
+      }
+
+      async function renderPdfPagesIntoBox(dataUrl, container) {
+        const statusNote = document.createElement('div');
+        statusNote.className = 'preview-note';
+        statusNote.textContent = 'Rendering PDF pages inline...';
+        container.appendChild(statusNote);
+
+        try {
+          if (!window.pdfjsLib || !window.pdfjsLib.getDocument) {
+            statusNote.textContent = 'PDF renderer unavailable offline. Use Download to save the PDF.';
+            return;
+          }
+          const bytes = dataUrlToBytes(dataUrl);
+          if (!bytes) {
+            statusNote.textContent = 'Could not read PDF bytes. Use Download to save the PDF.';
+            return;
+          }
+          const loadingTask = window.pdfjsLib.getDocument({ data: bytes });
+          const pdfDoc = await loadingTask.promise;
+          container.innerHTML = '';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'pdf-canvas-wrap';
+
+          for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 1.35 });
+            const pageCard = document.createElement('div');
+            pageCard.className = 'pdf-page-card';
+
+            const label = document.createElement('div');
+            label.className = 'pdf-page-label';
+            label.textContent = 'Page ' + pageNum + ' of ' + pdfDoc.numPages;
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            pageCard.appendChild(label);
+            pageCard.appendChild(canvas);
+            wrap.appendChild(pageCard);
+          }
+
+          container.appendChild(wrap);
+        } catch (err) {
+          container.innerHTML = '';
+          const fallback = document.createElement('div');
+          fallback.className = 'preview-note';
+          fallback.textContent = 'Inline PDF rendering encountered an error on this device. Use Download to open the PDF.';
+          container.appendChild(fallback);
+        }
+      }
+
+      function renderAttachmentGrid(slotId, containerEl) {
+        slotContainers[slotId] = containerEl;
+        const items = attachments[slotId] || [];
+        containerEl.innerHTML = '';
+        if (!items.length) {
+          containerEl.innerHTML = '<div class="preview-note">No files attached yet.</div>';
+          return;
+        }
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'preview-item';
+
+          const meta = document.createElement('div');
+          meta.className = 'preview-meta';
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = item.name;
+
+          const actions = document.createElement('div');
+          actions.className = 'item-actions';
+
+          const dataUrl = getItemDataUrl(slotId, idx, item);
+          if (dataUrl || typeof item.textContent === 'string') {
+            const dl = document.createElement('button');
+            dl.type = 'button';
+            dl.className = 'btn secondary sm';
+            dl.textContent = 'Download';
+            dl.onclick = () => triggerDownload(slotId, idx, item);
+            actions.appendChild(dl);
+          }
+
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'btn danger sm';
+          rm.textContent = 'Remove';
+          rm.onclick = () => {
+            attachments[slotId].splice(idx, 1);
+            Object.keys(memoryPayloads).forEach(k => {
+              if (k.startsWith(slotId + '::')) delete memoryPayloads[k];
+            });
+            saveAttachments();
+            renderAttachmentGrid(slotId, containerEl);
+          };
+          actions.appendChild(rm);
+
+          meta.appendChild(titleSpan);
+          meta.appendChild(actions);
+          card.appendChild(meta);
+
+          const body = document.createElement('div');
+          card.appendChild(body);
+
+          if (item.kind === 'image' && dataUrl) {
+            const img = document.createElement('img');
+            img.src = dataUrl;
+            img.alt = item.name;
+            body.appendChild(img);
+          } else if (item.kind === 'pdf' && dataUrl) {
+            renderPdfPagesIntoBox(dataUrl, body);
+          } else if (item.kind === 'text' && typeof item.textContent === 'string') {
+            const pre = document.createElement('pre');
+            pre.className = 'preview-text';
+            pre.textContent = item.textContent;
+            body.appendChild(pre);
+          } else {
+            const note = document.createElement('div');
+            note.className = 'preview-note';
+            note.textContent = dataUrl
+              ? ('Attached: ' + item.name + ' (ready to Download or Remove).')
+              : ('Saved attachment record: ' + item.name + ' — tap Attach Photo / File to re-select it for live inline rendering inside this box.');
+            body.appendChild(note);
+          }
+
+          containerEl.appendChild(card);
+        });
+      }
+
+      function handleFileUpload(input, slotId, previewEl) {
+        const files = Array.from(input.files || []);
+        if (!files.length) return;
+        let remaining = files.length;
+
+        files.forEach(file => {
+          const entry = { name: file.name, kind: 'other', dataUrl: null, textContent: null };
+          const finish = () => {
+            attachments[slotId] = attachments[slotId] || [];
+            attachments[slotId].push(entry);
+            remaining--;
+            if (remaining === 0) {
+              saveAttachments();
+              renderAttachmentGrid(slotId, previewEl);
+            }
+          };
+
+          if (isImageFile(file)) {
+            entry.kind = 'image';
+            const reader = new FileReader();
+            reader.onload = () => { entry.dataUrl = reader.result; finish(); };
+            reader.onerror = finish;
+            reader.readAsDataURL(file);
+          } else if (isPdfFile(file)) {
+            entry.kind = 'pdf';
+            const reader = new FileReader();
+            reader.onload = () => { entry.dataUrl = reader.result; finish(); };
+            reader.onerror = finish;
+            reader.readAsDataURL(file);
+          } else if (isTextFile(file)) {
+            entry.kind = 'text';
+            const reader = new FileReader();
+            reader.onload = () => { entry.textContent = reader.result; finish(); };
+            reader.onerror = finish;
+            reader.readAsText(file);
+          } else {
+            const reader = new FileReader();
+            reader.onload = () => { entry.dataUrl = reader.result; finish(); };
+            reader.onerror = finish;
+            reader.readAsDataURL(file);
+          }
+        });
+        input.value = '';
+      }
+
+      document.addEventListener('click', function (e) {
+        const clearBtn = e.target.closest('.clear-slot-btn');
+        if (clearBtn) {
+          const slotId = clearBtn.dataset.clearSlot;
+          if (slotId) clearSlot(slotId);
+        }
+      });
+
+      const slots = [
+        ['discussion-findings-upload', 'discussionFindings', 'discussion-findings-grid'],
+        ['final-report-upload', 'finalReport', 'final-report-grid'],
+        ['p1-slide-upload', 'p1', 'p1-slide-grid'],
+        ['p2-slide-upload', 'p2', 'p2-slide-grid'],
+        ['activity-uploads', 'activities', 'activity-upload-list']
+      ];
+      slots.forEach(([inputId, slotKey, gridId]) => {
+        const inp = document.getElementById(inputId);
+        const grid = document.getElementById(gridId);
+        if (inp && grid) {
+          renderAttachmentGrid(slotKey, grid);
+          inp.addEventListener('change', () => handleFileUpload(inp, slotKey, grid));
+        }
+      });
+
+      const writingTasks = [
+        { id: 'w1', title: 'Writing 1', score: '16/20 (10 Content, 6 Language)', meta: '180 words', notes: 'Engineering overview & curiosity. Capitalization errors, sentence structure (commas & full stops), margin note "take" on conclusion.', label: 'Attach Writing 1 file(s) / photo(s)' },
+        { id: 'w2', title: 'Writing 2', score: '17/20 (9 Content, 8 Language)', meta: '210 words', notes: 'Critical thinking & 5-step problem solving. Intro too short; spelling (sp) and word-form/word-choice (wf, ww) marks; closing sentence too short.', label: 'Attach Writing 2 file(s) / photo(s)' },
+        { id: 'w3', title: 'Writing 3', score: '18/20', meta: '471 words', notes: 'Saudi Green Wall Against Desertification. Separate benefits, challenges, and drawbacks into distinct paragraphs; tie conclusion more clearly to Vision 2030.', label: 'Attach Writing 3 PDF / file(s) / photo(s)' },
+        { id: 'w4', title: 'Writing 4', score: '16/20 (9 Content, 7 Language)', meta: '227 words', notes: 'Engineering ethics & Boeing 737 MAX. Why Boeing was not ethical wasn\'t clearly explained; break up 2nd paragraph.', label: 'Attach Writing 4 front & back file(s) / photo(s)' },
+        { id: 'w5', title: 'Writing 5', score: '16/20 (8 Content, 8 Language)', meta: 'Word count not listed', notes: 'Career development in the first year of KAU engineering. "Idea not clear" on support note; explain these & give specific examples; 2nd paragraph too big—break it up.', label: 'Attach Writing 5 front & back file(s) / photo(s)' }
+      ];
+      const writingContainer = document.getElementById('writing-tasks-container');
+      writingTasks.forEach(t => {
+        const block = document.createElement('div');
+        block.className = 'task-block';
+        block.innerHTML =
+          '<div class="task-header"><h3>' + t.title + '</h3><span class="badge">' + t.score + ' · ' + t.meta + '</span></div>' +
+          '<p style="margin:0 0 8px;">' + t.notes + '</p>' +
+          '<div class="attach-box" data-slot="' + t.id + '">' +
+            '<div class="attach-toolbar">' +
+              '<label><strong>' + t.label + ':</strong><br><input type="file" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx" /></label>' +
+              '<button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="' + t.id + '">Clear Slot</button>' +
+            '</div>' +
+            '<div class="preview-grid"></div>' +
+          '</div>';
+        const inp = block.querySelector('input[type="file"]');
+        const grid = block.querySelector('.preview-grid');
+        renderAttachmentGrid(t.id, grid);
+        inp.addEventListener('change', () => handleFileUpload(inp, t.id, grid));
+        writingContainer.appendChild(block);
+      });
+
+      const speakingTasks = [
+        { id: 's1', title: 'Speaking 1', score: '19/20 (10 Content, 9 Expression)', meta: '2:27', notes: 'Use transitions between points; good enthusiasm; intro not clear; overuse of filler word ("like"); abrupt ending.', label: 'Attach Speaking 1 rubric file(s) / photo(s)' },
+        { id: 's2', title: 'Speaking 2', score: '16/20 (8 Content, 8 Expression)', meta: '4:25', notes: 'Section F1, Unit SP2. Time pauses; clarify how info was gathered; a lot over time; some words unclear.', label: 'Attach Speaking 2 rubric file(s) / photo(s)' },
+        { id: 's3', title: 'Speaking 3', score: '19/20 (10 Content, 9 Expression)', meta: '4:33', notes: 'Saudi Arabia Wall Against Desertification. Covers Vision 2030, Great Green Wall, China\'s shelterbelt, water/time challenges, fencing, and closing. Video attachment left for you to add below.', label: 'Attach Speaking 3 rubric file(s) / photo(s)', hasVideoSlot: true },
+        { id: 's4', title: 'Speaking 4', score: '18/20 (9 Content, 9 Expression)', meta: '3:00', notes: 'Section F1. Structure the example better & to be clearer.', label: 'Attach Speaking 4 rubric file(s) / photo(s)' },
+        { id: 's5', title: 'Speaking 5', score: '17/20 (8 Content, 9 Expression)', meta: 'Duration not listed', notes: 'Section F1, Unit SP5. Relate answers back to company/position; STAR math example needs more details; superpower checked.', label: 'Attach Speaking 5 rubric file(s) / photo(s)' }
+      ];
+      const speakingContainer = document.getElementById('speaking-tasks-container');
+      speakingTasks.forEach(t => {
+        const block = document.createElement('div');
+        block.className = 'task-block';
+        const videoNote = t.hasVideoSlot
+          ? (function () {
+              const s3Key = 'kau_ie200_speaking3_video_url_v1';
+              let savedUrl = 'https://youtu.be/cmxUp_1MBnU';
+              try { const stored = localStorage.getItem(s3Key); savedUrl = (stored !== null ? stored : 'https://youtu.be/cmxUp_1MBnU'); } catch (e) {}
+              function toEmbedUrl(raw) {
+                const u = (raw || '').trim();
+                if (!u) return '';
+                const watchMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+                if (watchMatch) return 'https://www.youtube.com/embed/' + watchMatch[1];
+                const driveMatch = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+                if (driveMatch) return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
+                return /^https?:\/\//i.test(u) ? u : '';
+              }
+              const box = document.createElement('div');
+              box.style.cssText = 'margin-top:10px;padding:12px;background:#ffffff;border:1px solid var(--border);border-radius:6px;';
+              box.innerHTML =
+                '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+                  '<strong>Speaking 3 Video Link / Embed</strong>' +
+                  '<span class="badge" id="s3-link-status">' + (savedUrl ? 'Link Saved' : 'Ready to Link') + '</span>' +
+                '</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+                  '<input type="url" id="s3-video-url-input" placeholder="Paste YouTube, Google Drive, or MP4 link..." style="flex:1 1 260px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.9rem;" />' +
+                  '<button type="button" class="btn sm" id="s3-video-save">Save &amp; Embed</button>' +
+                  '<button type="button" class="btn danger sm" id="s3-video-clear">Clear Link</button>' +
+                '</div>' +
+                '<div id="s3-video-preview"></div>';
+              setTimeout(() => {
+                const inp = document.getElementById('s3-video-url-input');
+                const saveBtn = document.getElementById('s3-video-save');
+                const clearBtn = document.getElementById('s3-video-clear');
+                const preview = document.getElementById('s3-video-preview');
+                const status = document.getElementById('s3-link-status');
+                if (!inp || !saveBtn || !clearBtn || !preview) return;
+                inp.value = savedUrl;
+                function renderVideo(url) {
+                  const clean = (url || '').trim();
+                  if (!clean) {
+                    preview.innerHTML = '<div class="preview-note">No Speaking 3 video link saved yet. Paste a YouTube, Google Drive, or direct video URL above and click <strong>Save &amp; Embed</strong>.</div>';
+                    if (status) status.textContent = 'Ready to Link';
+                    return;
+                  }
+                  const embed = toEmbedUrl(clean);
+                  if (status) status.textContent = 'Link Saved';
+                  const safeHref = /^https?:\/\//i.test(clean) ? clean.replace(/"/g, '&quot;') : '#';
+                  const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(clean);
+                  const mediaHtml = isDirectVideo
+                    ? '<video controls style="width:100%;max-height:380px;border-radius:6px;background:#000;" src="' + safeHref + '"></video>'
+                    : (embed
+                        ? '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1px solid var(--border);"><iframe src="' + embed.replace(/"/g, '&quot;') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                        : '<div class="preview-note">Saved link cannot be embedded inline. Use the open button below.</div>');
+                  preview.innerHTML =
+                    mediaHtml +
+                    '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">' +
+                      '<a class="btn secondary sm" href="' + safeHref + '" target="_blank" rel="noopener noreferrer">Open Video Link</a>' +
+                      '<span style="font-size:0.82rem;color:var(--muted);overflow-wrap:anywhere;">' + clean.replace(/</g, '&lt;') + '</span>' +
+                    '</div>';
+                }
+                renderVideo(savedUrl);
+                saveBtn.onclick = () => {
+                  const val = (inp.value || '').trim();
+                  try { localStorage.setItem(s3Key, val); } catch (e) {}
+                  renderVideo(val);
+                };
+                clearBtn.onclick = () => {
+                  inp.value = '';
+                  try { localStorage.removeItem(s3Key); } catch (e) {}
+                  renderVideo('');
+                };
+              }, 0);
+              return box.outerHTML;
+            })()
+          : '';
+        block.innerHTML =
+          '<div class="task-header"><h3>' + t.title + '</h3><span class="badge">' + t.score + ' · ' + t.meta + '</span></div>' +
+          '<p style="margin:0 0 8px;">' + t.notes + '</p>' +
+          '<div class="attach-box" data-slot="' + t.id + '">' +
+            '<div class="attach-toolbar">' +
+              '<label><strong>' + t.label + ':</strong><br><input type="file" multiple accept="image/*,.pdf,.txt,.md" /></label>' +
+              '<button type="button" class="btn danger sm clear-slot-btn" data-clear-slot="' + t.id + '">Clear Slot</button>' +
+            '</div>' +
+            '<div class="preview-grid"></div>' +
+          '</div>' + videoNote;
+        const inp = block.querySelector('input[type="file"]');
+        const grid = block.querySelector('.preview-grid');
+        renderAttachmentGrid(t.id, grid);
+        inp.addEventListener('change', () => handleFileUpload(inp, t.id, grid));
+        speakingContainer.appendChild(block);
+        if (t.hasVideoSlot) {
+          const s3Key = 'kau_ie200_speaking3_video_url_v1';
+          const inpUrl = block.querySelector('#s3-video-url-input');
+          const saveUrlBtn = block.querySelector('#s3-video-save');
+          const clearUrlBtn = block.querySelector('#s3-video-clear');
+          const prevBox = block.querySelector('#s3-video-preview');
+          const statusBadge = block.querySelector('#s3-link-status');
+          function toEmbedUrl(raw) {
+            const u = (raw || '').trim();
+            if (!u) return '';
+            const watchMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+            if (watchMatch) return 'https://www.youtube.com/embed/' + watchMatch[1];
+            const driveMatch = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+            if (driveMatch) return 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview';
+            return /^https?:\/\//i.test(u) ? u : '';
+          }
+          function renderS3Video(url) {
+            const clean = (url || '').trim();
+            if (!prevBox) return;
+            if (!clean) {
+              prevBox.innerHTML = '<div class="preview-note">No Speaking 3 video link saved yet. Paste a YouTube, Google Drive, or direct video URL above and click <strong>Save &amp; Embed</strong>.</div>';
+              if (statusBadge) statusBadge.textContent = 'Ready to Link';
+              return;
+            }
+            const embed = toEmbedUrl(clean);
+            if (statusBadge) statusBadge.textContent = 'Link Saved';
+            const safeHref = /^https?:\/\//i.test(clean) ? clean.replace(/"/g, '&quot;') : '#';
+            const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(clean);
+            const mediaHtml = isDirectVideo
+              ? '<video controls style="width:100%;max-height:380px;border-radius:6px;background:#000;" src="' + safeHref + '"></video>'
+              : (embed
+                  ? '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;border:1px solid var(--border);"><iframe src="' + embed.replace(/"/g, '&quot;') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                  : '<div class="preview-note">Saved link cannot be embedded inline. Use the open button below.</div>');
+            prevBox.innerHTML =
+              mediaHtml +
+              '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">' +
+                '<a class="btn secondary sm" href="' + safeHref + '" target="_blank" rel="noopener noreferrer">Open Video Link</a>' +
+                '<span style="font-size:0.82rem;color:var(--muted);overflow-wrap:anywhere;">' + clean.replace(/</g, '&lt;') + '</span>' +
+              '</div>';
+          }
+          let initialUrl = 'https://youtu.be/cmxUp_1MBnU';
+          try { const stored = localStorage.getItem(s3Key); initialUrl = (stored !== null ? stored : 'https://youtu.be/cmxUp_1MBnU'); } catch (e) {}
+          if (inpUrl) inpUrl.value = initialUrl;
+          renderS3Video(initialUrl);
+          if (saveUrlBtn && inpUrl) {
+            saveUrlBtn.onclick = () => {
+              const val = (inpUrl.value || '').trim();
+              try { localStorage.setItem(s3Key, val); } catch (e) {}
+              renderS3Video(val);
+            };
+          }
+          if (clearUrlBtn && inpUrl) {
+            clearUrlBtn.onclick = () => {
+              inpUrl.value = '';
+              try { localStorage.removeItem(s3Key); } catch (e) {}
+              renderS3Video('');
+            };
+          }
+        }
+      });
+
+      const MIN_WORDS = 100;
+      const diaryMeta = [
+        'Orientation & Campus Setup',
+        'Communication & Rubric Revision',
+        'Critical Thinking & Problem Solving',
+        'Ambitious Projects & Time Management',
+        'Engineering Ethics (Boeing 737 MAX)',
+        'Career Development & STAR Examples',
+        'Food-Waste Research & AIMRAD Planning'
+      ];
+      const defaultDiaries = [
+        'Week 1 (General): Orientation week at King Abdulaziz University in Jeddah was exciting as I navigated campus buildings to find my IE200 Section F1 classroom. Meeting my instructor and fellow engineering students clarified expectations around academic communication, teamwork, and accountability. Reviewing the syllabus reminded me that engineering requires clear writing and structured speaking alongside technical calculations. I mapped out course portals, lecture rooms, and dining spaces so I could stay organized from day one. By Friday, my weekly routine felt settled and I was ready to build steady study habits across the semester.',
+        'Week 2 (IE200): This week focused on communication fundamentals, audience awareness, and tailoring technical messages for different readers. Drafting Writing Task 1 and Speaking Task 1 showed how punctuation slips, capitalization errors, unclear transitions, and filler words can weaken strong points. I worked on sharper introductions and conclusions so my main claim stands out immediately. Using the rubric feedback as a revision checklist made editing more deliberate. Recording practice runs also helped me control pacing and finish thoughts cleanly rather than trailing off.',
+        'Week 3 (IE200): Exploring creative versus critical thinking reshaped how I frame engineering problems before proposing solutions. Completing Writing Task 2 and Speaking Task 2 reinforced breaking challenges into structured steps instead of relying on assumptions. Evaluator notes pointed out that opening and closing sentences needed more weight and that word-form accuracy matters in technical prose. Adding concrete examples and proofreading carefully improved clarity. Connecting five-step problem solving to real engineering trade-offs made outlining an essential habit.',
+        'Week 4 (IE200): Week 4 centered on ambitious engineering projects alongside National Day scheduling, requiring tighter time management across coursework. Submitting writing via Google Docs and recording speaking tasks for YouTube mirrored modern engineering documentation workflows. I focused on organizing longer paragraphs, backing claims with evidence, and maintaining steady delivery for several minutes. Separating drafting from proofreading helped catch structural gaps early. Consistent planning turned tight deadlines into a manageable weekly rhythm.',
+        'Week 5 (IE200): Studying engineering ethics through the Boeing 737 MAX case study was one of the most impactful lessons of the term. It showed how design assumptions, schedule pressure, and oversight gaps can affect public safety. While writing Task 4, I learned to explain why decisions fell short of professional responsibility rather than only naming the failure. Splitting dense paragraphs into focused sections made the argument easier to follow. Ethical judgment remains inseparable from technical competence.',
+        'Week 6 (IE200): Week 6 shifted toward career development and connecting first-year KAU engineering coursework to internship and workplace expectations. Completing the final writing and speaking tasks pushed me to present strengths and examples more clearly, including adding detail to STAR responses. Feedback reminded me to connect answers directly to the role and quantify impact. Documenting projects in an e-portfolio also clarified how my communication skills have progressed beyond exam scores.',
+        'Week 7 (IE200): In Week 7, we moved into the term research project examining food waste behavior among KAU students. Coordinating the proposal, AIMRAD outline, 18-item bilingual survey, and slide decks brought together skills from every earlier unit. Grounding the study in campus realities—short breaks, portion sizes, and takeaway habits—aligned well with Saudi Vision 2030 sustainability goals. Mapping methodology early gave me a clear plan for analyzing results and presenting actionable recommendations.'
+      ];
+      const diaryKey = 'kau_ie200_diaries_v4';
+      let diaries = defaultDiaries.slice();
+      try {
+        const savedDiaries = JSON.parse(localStorage.getItem(diaryKey) || 'null');
+        if (Array.isArray(savedDiaries) && savedDiaries.length === 7) {
+          diaries = savedDiaries.map((v, i) => (typeof v === 'string' && v.trim().length > 0) ? v : defaultDiaries[i]);
+        }
+      } catch (e) {}
+      let activeDiary = 0;
+
+      const tabsEl = document.getElementById('diary-tabs');
+      const editorEl = document.getElementById('diary-editor');
+      const wcEl = document.getElementById('diary-wc');
+      const wcPillEl = document.getElementById('diary-wc-pill');
+      const summaryTextEl = document.getElementById('diary-summary-text');
+      const saveStatusEl = document.getElementById('diary-save-status');
+      const fullListEl = document.getElementById('diary-full-list');
+
+      function escapeHtml(text) {
+        return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function countWords(text) {
+        return (text || '').trim().split(/\s+/).filter(Boolean).length;
+      }
+
+      function persistDiaries(label) {
+        try {
+          localStorage.setItem(diaryKey, JSON.stringify(diaries));
+          if (saveStatusEl) saveStatusEl.textContent = label || 'Saved locally';
+        } catch (e) {
+          if (saveStatusEl) saveStatusEl.textContent = 'Local storage unavailable (kept in session)';
+        }
+      }
+
+      function updateSummaryBar() {
+        const passing = diaries.filter(t => countWords(t) >= MIN_WORDS).length;
+        const totalWords = diaries.reduce((sum, t) => sum + countWords(t), 0);
+        if (summaryTextEl) {
+          summaryTextEl.textContent = passing + ' of 7 weeks meet the ' + MIN_WORDS + '-word minimum · ' + totalWords + ' total words';
+        }
+      }
+
+      function updateWc() {
+        const words = countWords(editorEl.value);
+        const meetsMin = words >= MIN_WORDS;
+        wcEl.textContent = words + (words === 1 ? ' word' : ' words');
+        if (wcPillEl) {
+          wcPillEl.className = 'wc-pill ' + (meetsMin ? 'ok' : 'warn');
+          wcPillEl.textContent = meetsMin
+            ? 'Meets ' + MIN_WORDS + '-word minimum'
+            : (MIN_WORDS - words) + ' words below minimum';
+        }
+        updateSummaryBar();
+      }
+
+      function renderFullList() {
+        fullListEl.innerHTML = diaries.map((text, idx) => {
+          const wc = countWords(text);
+          const ok = wc >= MIN_WORDS;
+          return (
+            '<div class="diary-card">' +
+              '<div class="diary-card-header">' +
+                '<h3>Week ' + (idx + 1) + ' — ' + escapeHtml(diaryMeta[idx]) + '</h3>' +
+                '<span class="wc-pill ' + (ok ? 'ok' : 'warn') + '">' + wc + ' words · ' + (ok ? 'OK (100+)' : 'Below 100') + '</span>' +
+              '</div>' +
+              '<p>' + escapeHtml(text) + '</p>' +
+              '<button type="button" class="btn secondary sm" data-edit-week="' + idx + '">Edit Week ' + (idx + 1) + '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderDiaryTabs() {
+        tabsEl.innerHTML = '';
+        diaries.forEach((text, idx) => {
+          const wc = countWords(text);
+          const ok = wc >= MIN_WORDS;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'diary-tab' + (idx === activeDiary ? ' active' : '') + (ok ? '' : ' warn');
+          b.innerHTML = '<span>Week ' + (idx + 1) + '</span><span class="diary-tab-status">' + wc + 'w</span>';
+          b.onclick = () => { activeDiary = idx; loadDiary(); };
+          tabsEl.appendChild(b);
+        });
+      }
+
+      function loadDiary() {
+        renderDiaryTabs();
+        editorEl.value = diaries[activeDiary] || '';
+        updateWc();
+        renderFullList();
+      }
+
+      editorEl.addEventListener('input', () => {
+        diaries[activeDiary] = editorEl.value;
+        persistDiaries('Saved locally (edited)');
+        renderDiaryTabs();
+        updateWc();
+        renderFullList();
+      });
+
+      fullListEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-edit-week]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.editWeek);
+        if (idx >= 0 && idx < diaries.length) {
+          activeDiary = idx;
+          loadDiary();
+          editorEl.focus();
+          editorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      document.getElementById('diary-copy').addEventListener('click', async () => {
+        const text = diaries[activeDiary] || '';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            if (saveStatusEl) saveStatusEl.textContent = 'Copied Week ' + (activeDiary + 1) + ' to clipboard';
+          }
+        } catch (e) {}
+      });
+
+      document.getElementById('diary-export-all').addEventListener('click', () => {
+        const bundle = diaries.map((text, idx) =>
+          '=== Week ' + (idx + 1) + ' (' + diaryMeta[idx] + ' · ' + countWords(text) + ' words) ===\n' + text
+        ).join('\n\n');
+        const blob = new Blob([bundle], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'KAU_IE200_Diaries_Weeks_1_to_7_2640602.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      });
+
+      document.getElementById('diary-reset').addEventListener('click', () => {
+        diaries[activeDiary] = defaultDiaries[activeDiary];
+        persistDiaries('Reset Week ' + (activeDiary + 1) + ' to default');
+        loadDiary();
+      });
+
+      document.getElementById('diary-reset-all').addEventListener('click', () => {
+        diaries = defaultDiaries.slice();
+        persistDiaries('Reset all 7 weeks to defaults');
+        loadDiary();
+      });
+
+      loadDiary();
+
+      const cwLayout = [
+        '.....A.....', '..CRESCENT.', '.....C..E..', '...M.LOCATE', '.B.O.M..S..',
+        '.E.D.HOST.T', '.COMPLEX..A', '.A.L.FACADE', '.C.E.E..I.L', '.O.ESTABLIS',
+        '.N...O..H..', '..SPANNED..', '.....R.....', '.....A.....', '..CRANE....'
+      ];
+      const cwNums = {
+        '0,5': '1', '1,2': '2', '1,10': '3', '3,3': '4', '3,5': '5',
+        '4,1': '6', '4,3': '7', '5,5': '8', '5,9': '9', '6,1': '10',
+        '7,5': '11', '9,2': '12', '9,5': '13', '11,2': '14', '14,2': '15'
+      };
+      const cwGrid = document.getElementById('crossword-grid');
+      cwLayout.forEach((row, r) => {
+        row.split('').forEach((ch, c) => {
+          const cell = document.createElement('div');
+          if (ch === '.') {
+            cell.className = 'cw-cell cw-block';
+          } else {
+            cell.className = 'cw-cell cw-open';
+            const num = cwNums[r + ',' + c];
+            if (num) {
+              const span = document.createElement('span');
+              span.className = 'cw-num';
+              span.textContent = num;
+              cell.appendChild(span);
+            }
+            cell.appendChild(document.createTextNode(ch));
+          }
+          cwGrid.appendChild(cell);
+        });
+      });
+
+      const slides = [
+        '<h3>Slide 1 — Key Findings &amp; Conclusions</h3><ul><li><strong>Scope:</strong> Food waste behavior among KAU students (<em>N</em> = 32, ages 18–28).</li><li><strong>Drivers:</strong> Short lecture breaks (59.4% agree), lack of free takeaway boxes (46.9% agree), and portion sizes.</li><li><strong>Impacts:</strong> Jeddah landfill methane (50.0% aware), 87.5% moral distress, and weekly spend &le; 100 SAR (71.9%).</li></ul>',
+        '<h3>Slide 2 — Recommendations &amp; Next Steps</h3><ul><li><strong>Top Campus Fixes:</strong> Half-portion meals (62.5%), free takeaway boxes (62.5%), and clean-plate reward discounts (87.6% support).</li><li><strong>Rescue &amp; Policy:</strong> Eti\'am hubs / food-rescue partnerships aligned with Vision 2030.</li><li><strong>Future Work:</strong> Expand faculty sampling and pair survey findings with vendor waste audits.</li></ul>'
+      ];
+      let slideIdx = 0;
+      const slideView = document.getElementById('conclusion-slide-view');
+      const slideInd = document.getElementById('slide-indicator');
+      function renderSlide() {
+        slideView.innerHTML = slides[slideIdx];
+        slideInd.innerHTML = '<strong>Slide ' + (slideIdx + 1) + ' of ' + slides.length + '</strong>';
+      }
+      document.getElementById('prev-slide').addEventListener('click', () => {
+        slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+        renderSlide();
+      });
+      document.getElementById('next-slide').addEventListener('click', () => {
+        slideIdx = (slideIdx + 1) % slides.length;
+        renderSlide();
+      });
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>
